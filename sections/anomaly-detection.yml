@@ -14,7 +14,7 @@ axis: application
 page: docs/applications/anomaly-detection.md
 
 # stub | draft | published
-status: stub
+status: published
 
 # Named authors of the current version. An empty list renders as "unclaimed".
 #
@@ -26,17 +26,24 @@ status: stub
 #
 # Both are optional and independent: give one, both, or neither. Affiliations are
 # deliberately not shown, because they date faster than the sections do.
-authors: []
+authors: 
+- name: Gaia Grosso
+  orcid: 0000-0002-8303-3291
+  inspire: 1799404
+- name: Marie Hein
+  orcid: 0009-0005-2150-6179
+  inspire: 2721576
+
 #  - name: Jane Doe
 #    orcid: 0000-0000-0000-0000
 #    inspire: 1234567
 
 # GitHub handles of people willing to be contacted when the section falls due
 # for review. Stewardship is transferable and can be handed back at any time.
-stewards: []
+stewards: mariehein
 
 # ISO date of the last substantive review. `null` means never written.
-last_reviewed: null
+last_reviewed: 2026-12-02
 
 # Months before the staleness notice appears. Overrides the site default of 12.
 review_interval_months: null
