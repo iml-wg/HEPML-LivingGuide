@@ -14,6 +14,16 @@ tied to a single topic are listed in that section instead.
 - **RODEM Jet Datasets**, Zoch et al.
   ([arXiv:2408.11616](https://arxiv.org/abs/2408.11616)) — jet datasets aimed at
   method development and comparison.
+- **JetSet**, ATLAS Collaboration
+  ([CERN Open Data](https://opendata.cern.ch/record/93940),
+  [arXiv:2505.19689](https://arxiv.org/abs/2505.19689)) — about 200 million jets
+  from simulated top-pair events with track and truth-hadron information, an
+  open dataset for heavy-flavor tagging.
+- **ATLAS Top Tagging with Systematic Uncertainties**, ATLAS Collaboration
+  ([CERN Open Data](https://opendata.cern.ch/record/80030),
+  [arXiv:2407.20127](https://arxiv.org/abs/2407.20127)) — boosted top tagging with
+  dedicated samples for systematic variations, which makes it possible to compare
+  taggers on robustness as well as performance.
 
 ## Anomaly detection
 

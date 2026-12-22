@@ -26,6 +26,7 @@ being a combinatorial problem at a scale where even good heuristics struggle.
 - **Energy Flow Networks: Deep Sets for Particle Jets**, Komiske et al. (2019) ([arXiv:1810.05165](https://arxiv.org/abs/1810.05165)) — *Energy Flow Networks: permutation invariance in a physics-motivated form, with a representation guarantee*
 - **ParticleNet: Jet Tagging via Particle Clouds**, Qu et al. (2020) ([arXiv:1902.08570](https://arxiv.org/abs/1902.08570)) — *ParticleNet: dynamic graph convolutions on particle clouds, long the standard strong baseline*
 - **Particle Transformer for Jet Tagging**, Qu et al. (2022) ([arXiv:2202.03772](https://arxiv.org/abs/2202.03772)) — *Particle Transformer, with the JetClass dataset that made large-scale comparison possible*
+- **Transforming jet flavour tagging at ATLAS**, ATLAS Collaboration (2025) ([arXiv:2505.19689](https://arxiv.org/abs/2505.19689)) — *GN2: a transformer acting directly on tracks, with auxiliary physics tasks and performance measured in data, and the related JetSet samples are public*
 
 ## Benchmarks, datasets & software
 
