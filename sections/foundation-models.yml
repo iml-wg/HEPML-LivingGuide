@@ -14,7 +14,7 @@ axis: method
 page: docs/methods/foundation-models.md
 
 # stub | draft | published
-status: stub
+status: published
 
 # Named authors of the current version. An empty list renders as "unclaimed".
 #
@@ -26,17 +26,18 @@ status: stub
 #
 # Both are optional and independent: give one, both, or neither. Affiliations are
 # deliberately not shown, because they date faster than the sections do.
-authors: []
+authors:
+  - name: Junhao Chen
 #  - name: Jane Doe
 #    orcid: 0000-0000-0000-0000
 #    inspire: 1234567
 
 # GitHub handles of people willing to be contacted when the section falls due
 # for review. Stewardship is transferable and can be handed back at any time.
-stewards: []
+stewards: [yisuanwang]
 
 # ISO date of the last substantive review. `null` means never written.
-last_reviewed: null
+last_reviewed: 2026-12-30
 
 # Months before the staleness notice appears. Overrides the site default of 12.
 review_interval_months: null
