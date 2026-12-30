@@ -2,48 +2,112 @@
 
 ## Overview
 
-A foundation model is pre-trained on a large unlabelled corpus and then adapted to
-many downstream tasks. The hope in particle physics is that the vast quantity of
-unlabelled collider data — real and simulated — yields representations that transfer,
-so individual analyses need less labeled data and less bespoke architecture
-engineering. This is the newest and least settled area in the Guide, and it sits in
-direct tension with the equivariant-architecture program: one says build the physics
-in, the other says learn it from scale. Both have empirical support, and which wins
-where is genuinely open rather than rhetorical.
+A foundation model is pre-trained on a large, broad corpus and then adapted to
+many downstream tasks. The hope in particle physics is that vast quantities of
+collider and detector data — both unlabelled experimental collisions and
+large-scale simulations — yield reusable representations that transfer across
+analyses, reducing labelled-data requirements, training cost, and bespoke
+architecture engineering. This is one of the fastest-moving areas in the Guide,
+and it sits in productive tension with the equivariant-architecture program: one
+side builds physical symmetries explicitly into the network, while the other
+attempts to learn physical structure implicitly from scale. Both have strong
+empirical support, and where each wins — or how they combine — remains an active
+scientific question.
+
+Particle physics differs structurally from language and vision in two ways that
+shape every design choice below. First, HEP data are unordered, variable-length
+sets of continuous particle four-momenta or sparse three-dimensional detector
+hits rather than regular pixel grids or discrete vocabularies, making
+representation and tokenization non-trivial. Second, unlike web text, particle
+physics has high-fidelity stochastic simulators capable of generating huge
+corpora with rich physics labels alongside real unlabelled collision data. As a
+result, HEP foundation models span a wider spectrum of pre-training objectives
+than industrial models: self-supervised contrastive, masked, and latent-predictive
+pre-training compete directly with multi-task supervised and generative
+pre-training on hundreds of millions to over a billion simulated and real
+objects.
+
+Early prototypes focused on single-jet constituents, demonstrating first that
+self-supervised objectives transfer across classification tasks and then that a
+single backbone can bridge generation and discrimination. More recent work has
+pushed in four directions simultaneously: scaling up to full collision events
+and raw detector hits, testing transfer across experiments and detector
+technologies (including from LHC jets to neutrino interactions), measuring
+predictive neural scaling laws, and distilling or quantizing large pre-trained
+teachers to meet experimental inference and trigger budgets.
 
 ## Recommended starting points
 
-- **Building an AI-native Research Ecosystem for Experimental Particle Physics: A Community Vision**, Aarrestad et al. (2026) ([arXiv:2602.17582](https://arxiv.org/abs/2602.17582)) — *on building an AI-native research ecosystem for experimental particle physics*
-- **Les Houches guide to reusable ML models in LHC analyses**, Araz et al. (2023) ([arXiv:2312.14575](https://arxiv.org/abs/2312.14575)) — *the Les Houches guide to reusable models, the practical prerequisite for any of this*
+- **Foundation models for high-energy physics**, Hallin (2025) ([arXiv:2509.21434](https://arxiv.org/abs/2509.21434)) — *the first dedicated review of foundation models in HEP, surveying both adaptations of general-purpose models and domain-specific architectures trained from scratch on particle-physics data*
+- **Building an AI-native Research Ecosystem for Experimental Particle Physics: A Community Vision**, Aarrestad et al. (2026) ([arXiv:2602.17582](https://arxiv.org/abs/2602.17582)) — *community whitepaper setting out how shared foundation models and AI-native infrastructure fit into HL-LHC, DUNE, EIC, and future collider facilities*
+- **Les Houches guide to reusable ML models in LHC analyses**, Araz et al. (2023) ([arXiv:2312.14575](https://arxiv.org/abs/2312.14575)) — *the practical prerequisite for deploying shared models across analyses: versioning, serialization, stability, and long-term preservation*
+- **Explicit or Implicit? Encoding Physics at the Precision Frontier**, Bresó-Pla et al. (2026) ([arXiv:2603.08802](https://arxiv.org/abs/2603.08802)) — *a direct head-to-head comparison of explicit Lorentz equivariance (`L-GATr`) against large-scale pre-training (`OmniLearn`) across unfolding, likelihood-ratio estimation, and weakly supervised anomaly detection*
 
 ## Curated paper list
 
-!!! note "This list is a seed, not a curated selection"
-    A few landmark papers are listed to give the section a starting shape.
-    A proper curated list — thematically grouped, with an annotation on every
-    entry — is what this section still needs. See [Contribute](../contribute.md).
+*Foundational and representative work, grouped thematically. Not exhaustive by design — see [How to use this guide](../how-to-use.md).*
 
-- **OmniJet-alpha: The first cross-task foundation model for particle physics**, Birk et al. (2024) ([arXiv:2403.05618](https://arxiv.org/abs/2403.05618)) — *OmniJet-alpha, the first model in the field to demonstrate transfer across genuinely different tasks*
-- **OmniLearn: A Method to Simultaneously Facilitate All Jet Physics Tasks**, Mikuni et al. (2024) ([arXiv:2404.16091](https://arxiv.org/abs/2404.16091)) — *OmniLearn, a complementary approach to multi-task jet physics*
-- **Aspen Open Jets: Unlocking LHC Data for Foundation Models in Particle Physics**,  (2024) ([arXiv:2412.10504](https://arxiv.org/abs/2412.10504)) — *Aspen Open Jets: large-scale open collider data assembled specifically for pre-training*
+### Self-supervised pre-training on jets
+
+- **Symmetries, Safety, and Self-Supervision**, Dillon et al. (2021) ([arXiv:2108.04253](https://arxiv.org/abs/2108.04253)) — *JetCLR: an early self-supervised contrastive learning framework for jets, training a permutation-invariant transformer with symmetry- and IRC-motivated augmentations to obtain new-physics-agnostic representations*
+- **Masked Particle Modeling on Sets: Towards Self-Supervised High Energy Physics Foundation Models**, Golling et al. (2024) ([arXiv:2401.13537](https://arxiv.org/abs/2401.13537)) — *introduces masked particle modeling (MPM) on unordered particle sets via VQ-VAE discrete tokens, showing label-free pre-training that adapts efficiently to supervised and weakly supervised jet classification*
+- **Re-Simulation-based Self-Supervised Learning for Pre-Training Foundation Models**, Harris et al. (2024) ([arXiv:2403.07066](https://arxiv.org/abs/2403.07066)) — *RS3L: replaces hand-crafted augmentations with physics-driven augmentations generated by intervening in a stochastic simulator and re-running downstream stages; extended across parton-shower and hadronization boundaries in [arXiv:2503.11632](https://arxiv.org/abs/2503.11632)*
+- **Is Tokenization Needed for Masked Particle Modelling?**, Leigh et al. (2024) ([arXiv:2409.12589](https://arxiv.org/abs/2409.12589)) — *replaces discrete VQ-VAE tokenization in MPM with continuous conditional generative reconstruction, outperforming tokenized MPM across classification, secondary vertex finding, and track identification*
+- **Learning Symmetry-Independent Jet Representations via Jet-Based Joint Embedding Predictive Architecture**, Katel et al. (2024) ([arXiv:2412.05333](https://arxiv.org/abs/2412.05333)) — *J-JEPA: predicts masked targets directly in latent embedding space without hand-crafted augmentations, avoiding task-specific invariance assumptions*
+
+### Cross-task jet and event-level foundation models
+
+- **OmniJet-$\alpha$: The first cross-task foundation model for particle physics**, Birk, Hallin, and Kasieczka (2024) ([arXiv:2403.05618](https://arxiv.org/abs/2403.05618)) — *first demonstration of cross-task transfer in HEP between unsupervised autoregressive jet generation and supervised jet tagging, alongside systematic metrics for evaluating particle tokenization*
+- **Solving Key Challenges in Collider Physics with Foundation Models**, Mikuni and Nachman (2024) ([arXiv:2404.16091](https://arxiv.org/abs/2404.16091)) — *OmniLearn: multi-task jet foundation model combining classification and generative objectives, showing faster reconstruction training, high-dimensional unfolding uncertainty quantification, and low-level weakly supervised anomaly detection*
+- **Accelerating Resonance Searches via Signature-Oriented Pre-training**, Li et al. (2024) ([arXiv:2405.12972](https://arxiv.org/abs/2405.12972)) — *Sophon: signature-oriented supervised pre-training across a broad suite of boosted final states on JetClass-II, yielding strong transfer for both dedicated resonance searches and model-agnostic taggers*
+- **OmniLearned: A Foundation Model Framework for All Tasks Involving Jet Physics**, Bhimji et al. (2025) ([arXiv:2510.24066](https://arxiv.org/abs/2510.24066)) — *scales the OmniLearn approach to over one billion simulated and real jets with updated architectures and open access tooling, setting strong baselines across Delphes top tagging, ATLAS full-simulation $b$-tagging, and CMS experimental data*
+- **Foundation model for particle collision data analysis**, Hsu et al. (2026) ([arXiv:2601.17126](https://arxiv.org/abs/2601.17126)) — *EVENET: event-level foundation model pre-trained on 500 million simulated collision events with self-supervised and physics-informed objectives, improving low-statistics resonance and exotic Higgs searches and transferring to CMS Open Data to rediscover the $\Upsilon$ meson*
+- **OmniX: A first jet and event model**, Hallin, Kasieczka, and Rose (2026) ([arXiv:2611.31403](https://arxiv.org/abs/2611.31403)) — *unifies single-jet constituents and full-event objects inside one architecture, matching or exceeding dedicated jet-only and event-only models on both generation and classification*
+
+### Beyond jets: detectors, tracking, neutrinos, and triggers
+
+- **OmniJet-$\alpha_C$: Learning point cloud calorimeter simulations using generative transformers**, Birk et al. (2025) ([arXiv:2501.05534](https://arxiv.org/abs/2501.05534)) — *adapts OmniJet-$\alpha$'s tokenizer and autoregressive transformer to variable-length point-cloud showers in high-granularity calorimeters without imposing a fixed voxel grid*
+- **Particle Trajectory Representation Learning with Masked Point Modeling**, Young, Jwa, and Terao (2025) ([arXiv:2502.02558](https://arxiv.org/abs/2502.02558)) — *PoLAr-MAE: masked point modeling on sparse 3D Liquid Argon TPC images, matching a supervised baseline trained on $>10^5$ events with just 100 labelled fine-tuning events and exhibiting emergent trajectory instance segmentation*
+- **Cross-Domain Transfer with Particle Physics Foundation Models: From Jets to Neutrino Interactions**, Krzmanc et al. (2026) ([arXiv:2604.12364](https://arxiv.org/abs/2604.12364)) — *tests whether collider models (`OmniLearned`, `ParticleViT`) pre-trained on high-$Q^2$ collisions transfer to few-GeV MINERvA neutrino–nucleus scattering, outperforming both from-scratch baselines and text-pretrained transformers*
+- **AlphaHits: Full-Event Tracking and Reconstruction Towards a Hit-Level Foundation Model**, Caron et al. (2026) ([arXiv:2611.13222](https://arxiv.org/abs/2611.13222)) — *pre-trains directly on up to $1.5\times10^5$ pixel and strip detector hits per event under HL-LHC pileup, supporting full-event tracking, jet reconstruction, flavour tagging, and event classification from one shared hit-level backbone*
+- **Real-time event-level zero-shot learning at 150 ns: towards a foundation model for particle physics experiment triggering**, Rozanov et al. (2026) ([arXiv:2611.28355](https://arxiv.org/abs/2611.28355)) — *distils an offline event-embedding transformer into a 7,512-parameter quantized FPGA encoder running at 147 ns latency, generalizing zero-shot from 25 Standard Model processes to held-out Standard Model and BSM signatures*
+
+### Scaling laws, pre-training objectives, and efficient deployment
+
+- **Neural Scaling Laws for Boosted Jet Tagging**, Vigl et al. (2026) ([arXiv:2602.15781](https://arxiv.org/abs/2602.15781)) — *measures compute-optimal scaling on JetClass, quantifies how data repetition modifies effective dataset size when simulation is expensive, and shows how richer low-level features raise the asymptotic performance ceiling*
+- **Pre-Training for Simulation-Based Science: A Study on Jet Foundation Model Training Objectives**, Elsharkawy et al. (2026) ([arXiv:2606.14870](https://arxiv.org/abs/2606.14870)) — *controlled ablation inside `OmniLearned` comparing supervised classification, flow matching, and MPM: combining supervision with MPM is strongest in low-label regimes, while generative transfer requires generative pre-training*
+- **Predict before you train: Scaling Laws for particle physics foundation models**, Uslu, Nachman, and Re (2026) ([arXiv:2607.23377](https://arxiv.org/abs/2607.23377)) — *forecasts pre-training loss for models trained with $>100\times$ more compute to within 1% from small pilot runs and connects lower pre-training loss directly to higher downstream background rejection*
+- **How Far Can Foundation Models Be Distilled for Efficient Jet Tagging?**, Agarwal, Khare, and Kumar (2026) ([arXiv:2610.29439](https://arxiv.org/abs/2610.29439)) — *distils large foundation and equivariant teachers into compact students for production inference budgets, showing that a 20k-parameter distilled `L-GATr-slim` outperforms published from-scratch taggers at a fraction of the inference cost*
+- **From experiment-native collider data to tokens: an experiment-agnostic pipeline for event-level tokenization at the LHC**, Agaras et al. (2026) ([arXiv:2612.16900](https://arxiv.org/abs/2612.16900)) — *defines a two-layer RVQ-VAE event tokenization schema across ATLAS and CMS Open Data, demonstrating cross-experiment encoder transfer from 200 million ATLAS events to CMS simulation*
 
 ## Benchmarks, datasets & software
 
-*Not yet compiled for this section.*
+- **Particle Transformer for Jet Tagging (JetClass)**, Qu, Li, and Qian (2022) ([arXiv:2202.03772](https://arxiv.org/abs/2202.03772)) — *100 million simulated jets across 10 classes; the default pre-training and scaling benchmark for jet foundation models (extended to a broad suite of boosted BSM final states in JetClass-II alongside Sophon, [arXiv:2405.12972](https://arxiv.org/abs/2405.12972))*
+- **Aspen Open Jets: Unlocking LHC Data for Foundation Models in Particle Physics**, Amram et al. (2024) ([arXiv:2412.10504](https://arxiv.org/abs/2412.10504)) — *approximately 178 million high-$p_T$ jets derived from CMS 2016 Open Data, assembled specifically for pre-training foundation models on real proton–proton collisions*
+- **PILArNet-M** (released with **PoLAr-MAE**), Young, Jwa, and Terao (2025) ([arXiv:2502.02558](https://arxiv.org/abs/2502.02558)) — *one million 3D Liquid Argon TPC events supporting self-supervised representation learning for neutrino detectors*
+- **LEMURS dataset: Large-scale multi-detector ElectroMagnetic Universal Representation of Showers**, McKeown, Raikwar, and Zaborowska (2025) ([arXiv:2509.05108](https://arxiv.org/abs/2509.05108)) — *large-scale multi-detector electromagnetic shower dataset designed for transferable calorimeter simulation foundation models*
+- **ColliderML: The First Release of an OpenDataDetector High-Luminosity Physics Benchmark Dataset**, Elitez et al. (2025) ([arXiv:2512.15230](https://arxiv.org/abs/2512.15230)) — *one million fully simulated and digitized HL-LHC events ($\sqrt{s}=14$ TeV, mean pile-up $\mu=200$) on OpenDataDetector for detector-level and full-event pre-training*
 
 ## Open questions
 
-*What is settled here, what is contested, and what remains unsolved? This is
-the part a bibliography structurally cannot provide, and often the most
-useful paragraph on the page.*
+- **Explicit symmetry versus implicit scale.** Head-to-head studies indicate that Lorentz-equivariant architectures and large pre-trained transformers can reach comparable accuracy at fixed fine-tuning statistics, while hybrid models suggest their gains may be complementary. Where each paradigm delivers the best accuracy per unit of training and inference compute remains open.
+- **Pre-training objectives and representation design.** Controlled ablations point to partial orthogonality between discriminative and generative pre-training, and the trade-off between discrete tokenization, continuous generative reconstruction, and latent-space prediction (JEPA) is still unsettled once models move from single jets to heterogeneous full events.
+- **Simulation-to-data shift and systematic uncertainties.** Foundation models pre-trained on mixtures of simulated and real open data inherit subtle generator and detector biases. Propagating pre-training uncertainties, validating background estimates in phase space selected by a large model, and certifying calibration for precision measurements have no established standard yet.
+- **Compute concentration and production deployment.** Training billion-object models concentrates compute in a few groups, whereas LHC reconstruction and triggering enforce tight latency and memory budgets. Standardized open checkpoints, parameter-efficient adaptation, distillation, and cross-experiment benchmarks are needed so pre-trained backbones become reliable community infrastructure rather than isolated demonstrations.
 
 ## Further reading
 
 *Relevant work that is not an entry point — too specialized, too recent, or simply not where a newcomer should start. Suggestions that do not fit the curated list above belong here rather than being turned away.*
 
-*Nothing listed yet.*
+- **Large Physics Models: Towards a collaborative approach with Large Language Models and Foundation Models**, Barman et al. (2025) ([arXiv:2501.05382](https://arxiv.org/abs/2501.05382)) — *conceptual roadmap outlining how physics-specific foundation models, language models, and symbolic tools can be built and evaluated collaboratively*
+- **Anomaly preserving contrastive neural embeddings for end-to-end model-independent searches at the LHC**, Metzger et al. (2025) ([arXiv:2502.15926](https://arxiv.org/abs/2502.15926)) — *pre-trained contrastive event embeddings tailored specifically to preserve out-of-distribution anomaly sensitivity under an NPLM statistical test*
+- **Searching for Anomalies with Foundation Models**, Mikuni and Nachman (2026) ([arXiv:2603.23593](https://arxiv.org/abs/2603.23593)) — *applies `OmniLearned` to CMS data with a full background estimate, illustrating the subtle validation and background-modeling questions raised when large pre-trained models select phase space*
+- **Lorentz symmetry in self-supervised representation learning**, Hermansen, Golling, and Voloshynovskiy (2026) ([arXiv:2611.31011](https://arxiv.org/abs/2611.31011)) — *bridges explicit and implicit physics priors directly by combining a Lorentz-equivariant transformer (`L-GATr-slim`) with `LeJEPA` self-supervised pre-training on 100 million JetClass jets*
 
 ## Cross-references
 
-- The opposing design philosophy is under [Equivariant & geometric architectures](equivariant-geometric.md).
-- Agent-style applications are under [LLMs & agents](agents.md).
+- The opposing design philosophy — building physical symmetries explicitly into architectures — is under [Equivariant & geometric architectures](equivariant-geometric.md).
+- Generative architectures used inside multi-task and calorimeter foundation models are under [Generative models](generative.md).
+- Language-model and tool-use workflows are under [LLMs & agents](agents.md).
+- Downstream applications of pre-trained representations are under [Anomaly detection](../applications/anomaly-detection.md), [Reconstruction](../applications/reconstruction.md), [Simulation & fast emulation](../applications/simulation.md), and [Triggering](../applications/triggering.md).
+- Shared pre-training and evaluation datasets are catalogued under [Benchmarks & datasets](../resources/benchmarks.md).
